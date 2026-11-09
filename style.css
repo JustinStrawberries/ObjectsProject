@@ -21,6 +21,27 @@ padding: 0;
     ;
 }
 
+.box{
+    margin: 3rem auto;
+    height: 100rem;
+    width: 25%;
+    font-size: 4rem;
+    font-weight: 800;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    background-color: #afaeae;
+    border-radius: 5rem;
+}
+
+.box desc{
+    font-size: 4rem;
+    font-weight: 800;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
+
 
 .hero {
   display: flex;
