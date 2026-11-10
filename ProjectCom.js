@@ -1,101 +1,94 @@
 const animalsForSale = [
   // Domestic & Farm
-  { name: "Golden Retriever Puppy", category: "Domestic", price: 800 },
-  { name: "Calico Kitten", category: "Domestic", price: 150 },
-  { name: "Miniature Pygmy Goat", category: "Farm", price: 250 },
-  { name: "Holland Lop Rabbit", category: "Domestic", price: 75 },
-  { name: "Alpaca (Fluffy)", category: "Farm", price: 1200 },
+  { name: "Golden Retriever Puppy", category: "Domestic", price: 800, img: "img/shop2.jpg" },
+  { name: "Calico Kitten", category: "Domestic", price: 150, img: "img/shop2.jpg" },
+  { name: "Miniature Pygmy Goat", category: "Farm", price: 250, img: "img/shop2.jpg" },
+  { name: "Holland Lop Rabbit", category: "Domestic", price: 75, img: "img/shop2.jpg" },
+  { name: "Alpaca (Fluffy)", category: "Farm", price: 1200, img: "img/shop2.jpg" },
 
   // Exotic & Reptiles
-  { name: "Axolotl (Leucistic Pink)", category: "Exotic", price: 60 },
-  { name: "Bearded Dragon", category: "Exotic", price: 120 },
-  { name: "Panther Chameleon", category: "Exotic", price: 350 },
-  { name: "Capybara", category: "Exotic", price: 2500, stock: 1 },
-  { name: "Sugar Glider Pair", category: "Exotic", price: 400 },
+  { name: "Axolotl (Leucistic Pink)", category: "Exotic", price: 60, img: "img/shop2.jpg" },
+  { name: "Bearded Dragon", category: "Exotic", price: 120, img: "img/shop2.jpg" },
+  { name: "Panther Chameleon", category: "Exotic", price: 350, img: "img/shop2.jpg" },
+  { name: "Capybara", category: "Exotic", price: 2500, stock: 1, img: "img/shop2.jpg" },
+  { name: "Sugar Glider Pair", category: "Exotic", price: 400, img: "img/shop2.jpg" },
 
   // Birds & Aquatic
-  { name: "Scarlet Macaw", category: "Birds", price: 1800 },
-  { name: "Barn Owl", category: "Birds", price: 900 },
-  { name: "Emperor Penguin Chick", category: "Aquatic", price: 5000 },
-  { name: "Clownfish", category: "Aquatic", price: 25 },
-  { name: "Giant Pacific Octopus", category: "Aquatic", price: 1500 },
+  { name: "Scarlet Macaw", category: "Birds", price: 1800, img: "img/shop2.jpg" },
+  { name: "Barn Owl", category: "Birds", price: 900, img: "img/shop2.jpg" },
+  { name: "Emperor Penguin Chick", category: "Aquatic", price: 5000, img: "img/shop2.jpg" },
+  { name: "Clownfish", category: "Aquatic", price: 25, img: "img/shop2.jpg" },
+  { name: "Giant Pacific Octopus", category: "Aquatic", price: 1500, img: "img/shop2.jpg" },
 
-  // Mythical & Rare (For fun sorting/filtering later!)
-  { name: "Red Panda", category: "Rare", price: 4500 },
-  { name: "Baby Grumpy Wombat", category: "Rare", price: 650 },
-  { name: "Miniature Unicorn", category: "Mythical", price: 9999 },
-  { name: "Baby Phoenix", category: "Mythical", price: 7500 },
-  { name: "Pygmy Gryphon", category: "Mythical", price: 8800 },
+  // Mythical & Rare
+  { name: "Red Panda", category: "Rare", price: 4500, img: "img/shop2.jpg" },
+  { name: "Baby Grumpy Wombat", category: "Rare", price: 650, img: "img/shop2.jpg" },
+  { name: "Miniature Unicorn", category: "Mythical", price: 9999, img: "img/shop2.jpg" },
+  { name: "Baby Phoenix", category: "Mythical", price: 7500, img: "img/shop2.jpg" },
+  { name: "Pygmy Gryphon", category: "Mythical", price: 8800, img: "img/shop2.jpg" },
 ];
 
 let cart = {};
 
-function removefromCart(item) {
-  if (cart[item]) {
-    delete cart[item];
-    console.log("removed " + item);
+function removeFromCart(itemKey) {
+  if (cart[itemKey]) {
+    delete cart[itemKey];
+    console.log("Removed " + itemKey);
   }
 }
 
-function totalofCart() {
+function totalOfCart() {
   let price = 0;
-  cart.forEach((animal) => {
+    Object.values(cart).forEach((animal) => {
     price += animal.price * animal.quantity;
   });
   return price;
 }
 
-function filter(category) {
-  let filteredlist = [];
+function filterCategory(category) {
+  let filteredList = [];
   for (let animal of animalsForSale) {
     if (animal.category === category) {
-      const matchedAnimal = animal;
-      filteredlist.push(matchedAnimal);
+      filteredList.push(animal);
     }
   }
-  return filteredlist;
+  return filteredList;
 }
 
 function addToCart(item) {
   const x = item.name;
   if (cart[x]) {
     cart[x].quantity += 1;
-    console.log("increase qty");
+    console.log("Increased quantity for " + x);
   } else {
-    cart[x] = item;
-    cart[x].quantity = 1;
+
+    cart[x] = { ...item, quantity: 1 };
+    console.log("Added " + x + " to cart");
   }
 }
-
 
 function inject(item) {
   const container = document.querySelector(".container");
   container.insertAdjacentHTML(
     "beforeend",
-    `<div class="card">
-        <h2 class="card-header">${item.name}</h2>
-        <img src="${item.img}" alt="" />
-        <p>filler filler filler</p>
-      </div> `,
+    `<div class="box">
+        <h2 class="title">${item.name}</h2>
+        <p class="desc">Category: ${item.category}</p>
+        <p class="price">$${item.price}</p>
+        <button onclick="console.log('Clicked ${item.name}')">Add to Cart</button>
+      </div>`
   );
 }
 
-console.log("test");
 
-let x = document.querySelector(".box")
-x.style.backgroundColor = "rgb(255,255,0)";
-const header = document.querySelector("#color");
-header.style.backgroundColor = "rgb(0,255,0)"
-header.textContent = "Hello World";
-let y = document.querySelector(".box")
+animalsForSale.forEach(animal => inject(animal));
 
-document.getElementById("btn").addEventListener("click");
-
-function getRGB(){
-    let r = Math.floor(Math.random() * 256);
-    let g = Math.floor(Math.random() * 256);
-    let b = Math.floor(Math.random() * 256);
-    const box = document.querySelector("box");
-    box.style.backgroundColor = 'rgb(${r}, ${g}, ${b})';
-    
+function getRGB() {
+  let r = Math.floor(Math.random() * 256);
+  let g = Math.floor(Math.random() * 256);
+  let b = Math.floor(Math.random() * 256);
+  const box = document.querySelector(".box"); 
+  if (box) {
+    box.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+  }
 }

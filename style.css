@@ -20,7 +20,7 @@ padding: 0;
 }
 
 .box{
-    margin: 3rem auto;
+    margin: 5rem auto;
     height: 100rem;
     width: 25%;
 
@@ -33,7 +33,15 @@ padding: 0;
     justify-content: center;
     align-items: center;
     background-color: #afaeae;
-    border-radius: 5rem;
+    border-radius: 10rem;
+}
+
+.box img {
+  width: 80%;
+  height: 45rem;
+  object-fit: cover;
+  border-radius: 2rem;
+  margin-bottom: 1rem;
 }
 
 .box .desc{
