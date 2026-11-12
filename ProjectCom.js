@@ -1,7 +1,7 @@
 const animalsForSale = [
   // Domestic & Farm
-  { name: "Golden Retriever Puppy", category: "Domestic", price: 800, img: "img/shop2.jpg" },
-  { name: "Calico Kitten", category: "Domestic", price: 150, img: "img/shop2.jpg" },
+  { name: "Golden Retriever Puppy", category: "Domestic", price: 800,img: "img/goldendoggy.jpeg"},
+  { name: "Calico Kitten", category: "Domestic", price: 150, img: "img/cutekitty.jpg" },
   { name: "Miniature Pygmy Goat", category: "Farm", price: 250, img: "img/shop2.jpg" },
   { name: "Holland Lop Rabbit", category: "Domestic", price: 75, img: "img/shop2.jpg" },
   { name: "Alpaca (Fluffy)", category: "Farm", price: 1200, img: "img/shop2.jpg" },
@@ -55,7 +55,7 @@ function filterCategory(category) {
   return filteredList;
 }
 
-function addToCart(item) {
+function addToCart(animalName) {
   const x = item.name;
   if (cart[x]) {
     cart[x].quantity += 1;
@@ -72,13 +72,16 @@ function inject(item) {
   container.insertAdjacentHTML(
     "beforeend",
     `<div class="box">
+       <img src="${item.img}" alt="Pet picture" class="box-img">
         <h2 class="title">${item.name}</h2>
         <p class="desc">Category: ${item.category}</p>
         <p class="price">$${item.price}</p>
+        
         <button onclick="console.log('Clicked ${item.name}')">Add to Cart</button>
       </div>`
   );
 }
+
 
 
 animalsForSale.forEach(animal => inject(animal));
