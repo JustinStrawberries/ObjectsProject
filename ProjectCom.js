@@ -18,14 +18,14 @@ const animalsForSale = [
   { name: "Barn Owl", category: "Birds", price: 900, img: "img/barnowl.jpg" },
   { name: "Emperor Penguin Chick", category: "Aquatic", price: 5000, img: "img/penguinchick.jpg" },
   { name: "Clownfish", category: "Aquatic", price: 25, img: "img/clownfish.jpg" },
-  { name: "Giant Pacific Octopus", category: "Aquatic", price: 1500, img: "" },
+  { name: "Giant Pacific Octopus", category: "Aquatic", price: 1500, img: "img/octopusbig.jpg" },
 
   // Mythical & Rare
-  { name: "Red Panda", category: "Rare", price: 4500, img: "" },
-  { name: "Baby Grumpy Wombat", category: "Rare", price: 650, img: "" },
-  { name: "Miniature Unicorn", category: "Mythical", price: 9999, img: "" },
-  { name: "Baby Phoenix", category: "Mythical", price: 7500, img: "" },
-  { name: "Pygmy Gryphon", category: "Mythical", price: 8800, img: "" },
+  { name: "Red Panda", category: "Rare", price: 4500, img: "img/redpandacute.jpg" },
+  { name: "Baby Grumpy Wombat", category: "Rare", price: 650, img: "img/wombatbaby.jpg" },
+  { name: "Miniature Unicorn", category: "Mythical", price: 9999, img: "img/unicorn.jpg" },
+  { name: "Baby Phoenix", category: "Mythical", price: 7500, img: "img/phoenix.jpg" },
+  { name: "Pygmy Gryphon", category: "Mythical", price: 8800, img: "img/gryphonpigmy.jpg" },
 ];
 
 let cart = {};
@@ -65,6 +65,11 @@ function addToCart(animalName) {
     cart[x] = { ...item, quantity: 1 };
     console.log("Added " + x + " to cart");
   }
+}
+
+function toggleCart() {
+  const cartBox = document.querySelector(".cart");
+  cartBox.classList.toggle("hidden");
 }
 
 function inject(item) {

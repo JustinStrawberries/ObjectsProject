@@ -93,3 +93,51 @@ body {
   color: #ffffff;
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
 }
+
+.cart-btn {
+  position: fixed;
+  top: 4rem;
+  right: 4rem;
+  z-index: 1;
+  padding: 2.5rem 4rem;
+  font-size: 3.5rem;
+  font-weight: 800;
+  background-color: #044673;
+  color: #ffffff;
+  border: none;
+  border-radius: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.cart{
+  margin: 20rem auto;
+    height: 100rem;
+    width: 50%;
+
+    font-size: 5rem;
+    font-weight: 800;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    background-color: #d1c2c2;
+    border-radius: 10rem;
+    position: fixed;
+}
+
+.hidden{
+  display: none;
+}
+
+
+
+/* 
+.cart-items{
+
+}
+
+.cart-total{
+
+} */

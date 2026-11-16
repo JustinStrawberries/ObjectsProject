@@ -5,7 +5,18 @@
     <title>Document</title>
     <link rel="stylesheet" href="style.css"/>
   </head>
-  <body>
+  <>
+    <body>
+    <button class="cart-btn" onclick="toggleCart()">
+      Cart 
+    </button>
+
+    <div class="cart hidden">
+  <button onclick="toggleCart()">Close x</button>
+  <h2>Your Cart</h2>
+  <div class="cart-items"></div>
+  <p class="cart-total">Total: $0</p>
+</div>
 
     <section class="hero">
         <h1  class="hero-hitle"></h1>
@@ -13,6 +24,8 @@
     <h1>Justin's Pet Place</h1> 
     </div>
     </section>
+
+    
 
     <section class="container">
 
@@ -72,7 +85,6 @@
       </div> -->
       
       </section>
-
 
       <script src="ProjectCom.js"></script>
   </body>
