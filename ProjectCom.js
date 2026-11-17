@@ -56,14 +56,18 @@ function filterCategory(category) {
 }
 
 function addToCart(animalName) {
-  const x = item.name;
-  if (cart[x]) {
-    cart[x].quantity += 1;
-    console.log("Increased quantity for " + x);
+  const animal = animalsForSale.find(a => a.name === animalName);
+  if (!animal) return;
+
+  if (cart[animalName]) {
+    cart[animalName].quantity += 1;
+    console.log("Increased quantity for " + animalName);
   } else {
 
-    cart[x] = { ...item, quantity: 1 };
-    console.log("Added " + x + " to cart");
+    cart[animalName] = { ...animal, quantity: 1 };
+    console.log("Added " + animalName + " to cart");
+    updateCartUI();
+
   }
 }
 
@@ -71,6 +75,7 @@ function toggleCart() {
   const cartBox = document.querySelector(".cart");
   cartBox.classList.toggle("hidden");
 }
+
 
 function inject(item) {
   const container = document.querySelector(".container");

@@ -113,6 +113,9 @@ body {
   margin: 20rem auto;
     height: 100rem;
     width: 50%;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 
     font-size: 5rem;
     font-weight: 800;
