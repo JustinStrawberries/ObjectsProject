@@ -81,16 +81,12 @@ function removeFromCart(itemKey) {
 
 function totalOfCart() {
   return Object.values(cart).reduce(
-    (sum, animal) => sum + animal.price * animal.quantity,
-    0
-  );
+    (sum, animal) => sum + animal.price * animal.quantity, 0 );
 }
 
 function getTotalCount() {
   return Object.values(cart).reduce(
-    (count, animal) => count + animal.quantity,
-    0
-  );
+    (count, animal) => count + animal.quantity, 0 );
 }
 
 function filterCategory(category) {
