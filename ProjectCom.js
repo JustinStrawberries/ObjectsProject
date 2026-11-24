@@ -104,6 +104,8 @@ function injectC(item) {
   );
 }
 
+
+
 function updateCartUI() {
   const items = Object.values(cart);
   const cartItems = document.querySelector(".cart-items");
@@ -121,6 +123,9 @@ function updateCartUI() {
 
   document.querySelector(".cart-total").textContent = `Total: $${totalOfCart().toLocaleString()}`;
 }
+
+
+
 
 function toggleCart() {
   const cartBox = document.querySelector(".cart");

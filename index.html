@@ -7,16 +7,27 @@
   </head>
 
     <body>
-      
+
+
     <button class="cart-btn" onclick="toggleCart()">
       Cart 
     </button>
 
     <div class="cart hidden">
-  <button onclick="toggleCart()">Close x</button>
+  <button class="close-btn" onclick="toggleCart()">Close x</button>
   <h2>Your Cart</h2>
   <div class="cart-items"></div>
   <p class="cart-total">Total: $0</p>
+  </p> </p>
+  <button class="buy-btn" onclick="buyStuff">order</button>
+
+  <form class = "coupon-code" action="/submit-data" method="POST">
+  <label for="message">coupon:</label>
+  <textarea id="message" name="user_message" rows="1"></textarea>
+
+  <button type="submit">Send</button>
+</form>
+
 </div>
 
     <section class="hero">
