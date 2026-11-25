@@ -118,6 +118,8 @@ body {
     transform: translate(-50%, -50%);
     z-index: 2;
 
+    padding: 2.5rem 4rem;
+
     font-size: 5rem;
     font-weight: 800;
     text-align: center;
@@ -133,12 +135,12 @@ body {
 
 .close-btn{
 position: fixed;
-  height: 2rem;
-  width: 9rem;
+  height: auto;
+  width: auto;
   top: 4rem;
   left: 4rem;
   z-index: 1;
-  padding: 2.5rem 4rem;
+  padding: 1rem 2rem;
   font-size: 15px;
   font-weight: 800;
   background-color: #ff4848;
@@ -163,6 +165,54 @@ position: fixed;
   border-radius: 2rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
+
+.filter-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 4rem 6% 0;
+}
+
+.filter-btn{
+  position: static;
+  z-index: 1;
+  padding: 2.5rem 4rem;
+  font-size: 3.5rem;
+  font-weight: 800;
+  background-color: #044673;
+  color: #ffffff;
+  border: none;
+  border-radius: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.filter{
+  margin: 20rem auto;
+    height: 70rem;
+    width: 20%;
+    top: 10%;
+    left: 10.5%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+
+    padding: 2.5rem 4rem;
+
+    font-size: 5rem;
+    font-weight: 800;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    background-color: #f3f3f3;
+    border-color: #044673;
+    border-width: 5rem;
+
+    border-radius: 3rem;
+    position: fixed;
+}
+
 
 .hidden{
   display: none;

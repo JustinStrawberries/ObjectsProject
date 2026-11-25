@@ -132,6 +132,12 @@ function toggleCart() {
   cartBox.classList.toggle("hidden");
 }
 
+function toggleFilter() {
+  const cartBox = document.querySelector(".filter");
+  cartBox.classList.toggle("hidden");
+
+}
+
 function getRGB() {
   let r = Math.floor(Math.random() * 256);
   let g = Math.floor(Math.random() * 256);
