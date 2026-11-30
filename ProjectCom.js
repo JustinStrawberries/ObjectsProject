@@ -89,9 +89,22 @@ function getTotalCount() {
     (count, animal) => count + animal.quantity, 0 );
 }
 
-function filterCategory(category) {
-  return animalsForSale.filter((animal) => animal.category === category);
+// function filterCategory(category) {
+//   return animalsForSale.filter((animal) => animal.category === category);
+// }
+
+function filterByCat(category) {
+  document.querySelectorAll(".card").forEach((card) => {
+    let cardCat = card.getAttribute("data-category");
+    if (cardCat === category || category === "all") {
+      card.style.display = "";
+    } else {
+      card.style.display = "none";
+    }
+  });
+  
 }
+
 
 function injectC(item) {
   const cartItems = document.querySelector(".cart-items");
