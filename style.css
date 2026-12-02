@@ -213,6 +213,9 @@ position: fixed;
     position: fixed;
 }
 
+.filter.hidden {
+  display: none;
+}
 
 .hidden{
   display: none;

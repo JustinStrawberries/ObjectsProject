@@ -34,7 +34,7 @@ function inject(item, index) {
   const container = document.querySelector(".container");
   container.insertAdjacentHTML(
     "beforeend",
-    `<div class="box" data-item="${index}">
+    `<div class="box" data-item="${index}" data-category="${item.category}">
       <img src="${item.img}" alt="${item.name}" class="box-img">
       <h2 class="title">${item.name}</h2>
       <p class="desc">Category: ${item.category}</p>
@@ -94,7 +94,7 @@ function getTotalCount() {
 // }
 
 function filterByCat(category) {
-  document.querySelectorAll(".card").forEach((card) => {
+  document.querySelectorAll(".box").forEach((card) => {
     let cardCat = card.getAttribute("data-category");
     if (cardCat === category || category === "all") {
       card.style.display = "";
@@ -102,8 +102,14 @@ function filterByCat(category) {
       card.style.display = "none";
     }
   });
-  
 }
+
+document.querySelectorAll(".category-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const selectedCategory = btn.getAttribute("data-category");
+    filterByCat(selectedCategory);
+  });
+});
 
 
 function injectC(item) {
